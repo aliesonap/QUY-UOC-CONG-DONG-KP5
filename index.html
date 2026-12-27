@@ -1,0 +1,2102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Góp ý Quy ước cộng đồng Khu phố 5 – 2027</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 32%, #f1f5f9 100%);
+      color: #0f172a;
+    }
+    .wave-bar {
+      width: 4px;
+      height: 14px;
+      background: currentColor;
+      border-radius: 9999px;
+      animation: wave 0.9s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.15s; height: 20px; }
+    .wave-bar:nth-child(3) { animation-delay: 0.3s; height: 12px; }
+    .wave-bar:nth-child(4) { animation-delay: 0.45s; height: 18px; }
+    .paused .wave-bar {
+      animation: none;
+      height: 6px !important;
+      opacity: 0.45;
+    }
+    @keyframes wave {
+      0%, 100% { transform: scaleY(0.45); opacity: 0.7; }
+      50% { transform: scaleY(1.15); opacity: 1; }
+    }
+    .fade-in {
+      animation: fadeIn 0.28s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    textarea:focus, input:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-indigo-100 shadow-sm">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-indigo-700 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="landmark" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="text-sm font-bold text-slate-900 truncate">Quy ước Khu phố 5 – 2027</div>
+          <div class="text-xs text-slate-500 truncate">P. Tân Sơn Nhì, TP. Hồ Chí Minh</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="autoReadToggle" type="button" title="Bật/Tắt tự động đọc âm thanh"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-indigo-50 text-indigo-800 border-indigo-200 hover:bg-indigo-100">
+          <i id="autoReadIcon" data-lucide="volume-2" class="w-4 h-4"></i>
+          <span class="hidden sm:inline" id="autoReadLabel">Tự đọc: Bật</span>
+        </button>
+
+        <button id="openAdminBtn" type="button" class="hidden" aria-hidden="true" tabindex="-1">
+          <span id="savedCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6 sm:py-8">
+    <!-- Toast Container -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw] px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-lg flex items-center gap-2">
+      <i data-lucide="info" class="w-4 h-4 text-indigo-300 shrink-0"></i>
+      <span id="toastText"></span>
+    </div>
+
+    <!-- SCREEN 1: WELCOME -->
+    <section id="screenWelcome" class="fade-in">
+      <div class="bg-white rounded-2xl border border-indigo-100 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-br from-indigo-700 via-indigo-800 to-sky-900 text-white px-6 py-8 sm:px-8 sm:py-10">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-indigo-50 text-xs font-semibold mb-4">
+            <i data-lucide="message-square-heart" class="w-3.5 h-3.5"></i>
+            Lấy ý kiến Nhân dân • Dự thảo 2027
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight tracking-tight">
+            Góp ý Quy ước Cộng đồng<br class="hidden sm:inline" /> Dân cư Khu phố 5
+          </h1>
+          <p class="mt-3 text-indigo-100 text-sm sm:text-base leading-relaxed max-w-2xl">
+            Phường Tân Sơn Nhì, Thành phố Hồ Chí Minh (55.161 m², 890 hộ dân, khoảng 2.102 nhân khẩu, 7 cụm dân cư)
+          </p>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-5 space-y-2.5">
+            <div class="flex items-center gap-2 text-indigo-900 font-bold text-base">
+              <i data-lucide="book-open-check" class="w-5 h-5 text-indigo-700"></i>
+              Cơ sở và mục đích lấy ý kiến Nhân dân
+            </div>
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+              Nhằm phát huy quyền làm chủ của Nhân dân, tinh thần đoàn kết, tự quản, tương thân tương ái; xây dựng cộng đồng dân cư <strong>văn minh, hiện đại, nghĩa tình, xanh - sạch - đẹp và an toàn</strong>, Khu phố 5 trân trọng lấy ý kiến đóng góp của đại diện các hộ gia đình đối với Dự thảo Quy ước cộng đồng (gồm 04 chương, 15 điều).
+            </p>
+            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+              Thực hiện trên cơ sở Hiến pháp, Luật Thực hiện dân chủ ở cơ sở và Nghị định số 61/2023/NĐ-CP ngày 16 tháng 8 năm 2023 của Chính phủ về xây dựng và thực hiện hương ước, quy ước của cộng đồng dân cư.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wide mb-3">Quy trình đóng góp ý kiến</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-800 flex items-center justify-center font-bold text-sm mb-2">1</div>
+                <div class="font-semibold text-slate-900 text-sm">Nhập địa chỉ hộ</div>
+                <div class="text-xs text-slate-600 mt-1">Nhập chính xác số nhà, tuyến đường hoặc hẻm của đại diện hộ gia đình.</div>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-800 flex items-center justify-center font-bold text-sm mb-2">2</div>
+                <div class="font-semibold text-slate-900 text-sm">Nghe & góp ý từng điều</div>
+                <div class="text-xs text-slate-600 mt-1">Hệ thống đọc từng điều khoản. Chọn <strong>Thống nhất</strong> hoặc chọn ô góp ý để ghi nhận ý kiến.</div>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-800 flex items-center justify-center font-bold text-sm mb-2">3</div>
+                <div class="font-semibold text-slate-900 text-sm">Tổng hợp tự động</div>
+                <div class="text-xs text-slate-600 mt-1">Sau Điều 15, ý kiến và thời gian gửi sẽ được ghi nhận để tổng hợp vào bảng tính.</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="voiceNoticeBox" class="hidden rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs sm:text-sm text-amber-900 flex items-start gap-2.5">
+            <i data-lucide="alert-circle" class="w-4 h-4 text-amber-700 shrink-0 mt-0.5"></i>
+            <span>Trình duyệt trên thiết bị này có thể chưa có giọng đọc tiếng Việt sẵn. Đại diện hộ gia đình vẫn có thể đọc nội dung và gửi góp ý bình thường.</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
+            <button id="startBtn" type="button"
+              class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-base shadow-sm transition cursor-pointer">
+              <span>Bắt đầu góp ý</span>
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+            <button id="readIntroBtn" type="button"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white hover:bg-indigo-50 text-indigo-800 border border-indigo-200 font-semibold text-sm transition cursor-pointer">
+              <i data-lucide="volume-2" class="w-4 h-4"></i>
+              <span>Nghe lời giới thiệu</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: ADDRESS -->
+    <section id="screenAddress" class="hidden fade-in">
+      <div class="bg-white rounded-2xl border border-indigo-100 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="flex items-center justify-between gap-2 text-xs font-semibold text-indigo-700">
+          <span class="inline-flex items-center gap-1.5">
+            <i data-lucide="map-pin" class="w-4 h-4"></i>
+            Thông tin đại diện hộ
+          </span>
+          <span class="text-slate-400">Bước chuẩn bị</span>
+        </div>
+
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Kính đề nghị cung cấp địa chỉ của đại diện hộ gia đình</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">
+            Thông tin địa chỉ giúp Ban Điều hành Khu phố 5 thuận tiện thống kê, tổng hợp và phản hồi ý kiến của cư dân thường trú, tạm trú trên địa bàn.
+          </p>
+        </div>
+
+        <div class="space-y-5">
+          <!-- Số nhà / tên đường / khu trọ -->
+          <div class="space-y-2">
+            <label for="addressInput" class="block text-sm font-bold text-slate-800">
+              Số nhà, tên đường / hẻm <span class="text-rose-600">*</span>
+            </label>
+            <div class="relative">
+              <input id="addressInput" type="text" autocomplete="street-address"
+                placeholder="Nhập số nhà, tuyến đường hoặc hẻm của đại diện hộ gia đình"
+                class="w-full px-4 py-3.5 pr-12 rounded-xl border-2 border-slate-200 text-base text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 transition" />
+              <button id="micAddressBtn" type="button" title="Nói địa chỉ"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-lg text-slate-500 hover:bg-indigo-50 hover:text-indigo-700 flex items-center justify-center transition cursor-pointer">
+                <i data-lucide="mic" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Cụm dân cư (tích chọn 1–7 theo đúng tài liệu Khu phố 5) -->
+          <div class="space-y-2.5">
+            <div class="text-sm font-bold text-slate-800">
+              Cụm dân cư <span class="text-rose-600">*</span>
+              <span class="font-normal text-xs text-slate-500 ml-1">(tích chọn 1 trong 7 cụm dân cư thuộc Khu phố 5)</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="radiogroup" aria-label="Chọn cụm dân cư">
+              <label class="street-option flex items-center gap-2.5 px-3.5 py-3 rounded-xl border-2 border-slate-200 bg-white hover:bg-indigo-50/50 cursor-pointer transition select-none">
+                <input type="radio" name="streetChoice" value="Cụm dân cư 1" class="w-4 h-4 accent-indigo-700 cursor-pointer shrink-0" />
+                <span class="font-semibold text-sm text-slate-900">Cụm 1</span>
+              </label>
+              <label class="street-option flex items-center gap-2.5 px-3.5 py-3 rounded-xl border-2 border-slate-200 bg-white hover:bg-indigo-50/50 cursor-pointer transition select-none">
+                <input type="radio" name="streetChoice" value="Cụm dân cư 2" class="w-4 h-4 accent-indigo-700 cursor-pointer shrink-0" />
+                <span class="font-semibold text-sm text-slate-900">Cụm 2</span>
+              </label>
+              <label class="street-option flex items-center gap-2.5 px-3.5 py-3 rounded-xl border-2 border-slate-200 bg-white hover:bg-indigo-50/50 cursor-pointer transition select-none">
+                <input type="radio" name="streetChoice" value="Cụm dân cư 3" class="w-4 h-4 accent-indigo-700 cursor-pointer shrink-0" />
+                <span class="font-semibold text-sm text-slate-900">Cụm 3</span>
+              </label>
+              <label class="street-option flex items-center gap-2.5 px-3.5 py-3 rounded-xl border-2 border-slate-200 bg-white hover:bg-indigo-50/50 cursor-pointer transition select-none">
+                <input type="radio" name="streetChoice" value="Cụm dân cư 4" class="w-4 h-4 accent-indigo-700 cursor-pointer shrink-0" />
+                <span class="font-semibold text-sm text-slate-900">Cụm 4</span>
+              </label>
+              <label class="street-option flex items-center gap-2.5 px-3.5 py-3 rounded-xl border-2 border-slate-200 bg-white hover:bg-indigo-50/50 cursor-pointer transition select-none">
+                <input type="radio" name="streetChoice" value="Cụm dân cư 5" class="w-4 h-4 accent-indigo-700 cursor-pointer shrink-0" />
+                <span class="font-semibold text-sm text-slate-900">Cụm 5</span>
+              </label>
+              <label class="street-option flex items-center gap-2.5 px-3.5 py-3 rounded-xl border-2 border-slate-200 bg-white hover:bg-indigo-50/50 cursor-pointer transition select-none">
+                <input type="radio" name="streetChoice" value="Cụm dân cư 6" class="w-4 h-4 accent-indigo-700 cursor-pointer shrink-0" />
+                <span class="font-semibold text-sm text-slate-900">Cụm 6</span>
+              </label>
+              <label class="street-option flex items-center gap-2.5 px-3.5 py-3 rounded-xl border-2 border-slate-200 bg-white hover:bg-indigo-50/50 cursor-pointer transition select-none">
+                <input type="radio" name="streetChoice" value="Cụm dân cư 7" class="w-4 h-4 accent-indigo-700 cursor-pointer shrink-0" />
+                <span class="font-semibold text-sm text-slate-900">Cụm 7</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Preview địa chỉ đầy đủ -->
+          <div id="addressPreviewBox" class="hidden rounded-xl bg-indigo-50 border border-indigo-200 px-4 py-2.5 text-sm text-indigo-900 flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-700 shrink-0"></i>
+            <span>Địa chỉ ghi nhận: <strong id="addressPreviewText"></strong></span>
+          </div>
+
+          <p id="addressError" class="hidden text-sm font-medium text-rose-600 flex items-center gap-1.5">
+            <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0"></i>
+            <span id="addressErrorText">Kính đề nghị nhập số nhà/đường và tích chọn cụm dân cư trước khi tiếp tục.</span>
+          </p>
+
+          <!-- Warning box for duplicate submission or not in invitation list -->
+          <div id="inviteWarningBox" class="hidden rounded-xl border-2 border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 space-y-2">
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="alert-circle" class="w-5 h-5 text-amber-700 shrink-0 mt-0.5"></i>
+              <div class="space-y-1">
+                <div id="inviteWarningTitle" class="font-bold text-amber-900"></div>
+                <p id="inviteWarningDesc" class="leading-relaxed text-amber-900/90"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 text-xs sm:text-sm text-slate-600 flex items-start gap-2.5">
+          <i data-lucide="shield-check" class="w-4 h-4 text-indigo-700 shrink-0 mt-0.5"></i>
+          <span>Ý kiến góp ý của hộ gia đình chỉ phục vụ công tác hoàn thiện Dự thảo Quy ước cộng đồng Khu phố 5 năm 2027.</span>
+        </div>
+
+        <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
+          <button id="backToWelcomeBtn" type="button"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Quay lại</span>
+          </button>
+          <button id="goToArticlesBtn" type="button"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-base shadow-sm transition cursor-pointer">
+            <span>Tiếp tục nghe từng mục</span>
+            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: ARTICLE STEP -->
+    <section id="screenArticle" class="hidden fade-in space-y-4">
+      <!-- Progress Bar Card -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm px-4 py-3 sm:px-5">
+        <div class="flex items-center justify-between gap-2 text-xs font-semibold mb-2">
+          <span class="text-indigo-800" id="stepCounterLabel">Mục 1 / 15</span>
+          <span class="text-slate-500 truncate" id="currentAddressBadge"></span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 6.6%"></div>
+        </div>
+        <div id="stepDots" class="mt-3 flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Article Content Card -->
+      <div class="bg-white rounded-2xl border border-indigo-100 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 sm:px-7 sm:py-5 bg-indigo-50/70 border-b border-indigo-100">
+          <div id="chapterBadge" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-indigo-800 mb-1.5"></div>
+          <h2 id="articleTitle" class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-snug"></h2>
+        </div>
+
+        <div class="p-5 sm:p-7 space-y-5">
+          <!-- Audio Player Box -->
+          <div class="rounded-xl bg-gradient-to-r from-indigo-700 to-sky-700 text-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+            <div class="flex items-center gap-3">
+              <div id="waveAnim" class="paused flex items-center gap-1 h-7 px-2.5 rounded-lg bg-white/15 shrink-0">
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+              </div>
+              <div>
+                <div id="audioStatusText" class="text-sm font-bold">Sẵn sàng đọc mục này</div>
+                <div id="audioVoiceLabel" class="text-xs text-indigo-100">Chuyển văn bản thành âm thanh</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap">
+              <button id="playPauseBtn" type="button"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white text-indigo-900 font-bold text-xs sm:text-sm hover:bg-indigo-50 transition cursor-pointer">
+                <i id="playPauseIcon" data-lucide="play" class="w-4 h-4"></i>
+                <span id="playPauseLabel">Nghe</span>
+              </button>
+              <button id="replayBtn" type="button" title="Đọc lại từ đầu"
+                class="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm transition cursor-pointer">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                <span>Đọc lại</span>
+              </button>
+              <div class="inline-flex items-center rounded-lg bg-white/15 p-0.5 gap-0.5" role="group" aria-label="Tốc độ đọc">
+                <button type="button" data-speed="1" class="speed-opt px-2.5 py-1.5 rounded-md text-xs font-bold transition cursor-pointer bg-white text-indigo-900">1x</button>
+                <button type="button" data-speed="1.2" class="speed-opt px-2.5 py-1.5 rounded-md text-xs font-bold transition cursor-pointer text-white hover:bg-white/15">1.2x</button>
+                <button type="button" data-speed="2" class="speed-opt px-2.5 py-1.5 rounded-md text-xs font-bold transition cursor-pointer text-white hover:bg-white/15">2x</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Click-to-listen hint -->
+          <div class="flex items-center gap-2 text-xs sm:text-sm text-indigo-800 bg-indigo-50/80 border border-indigo-100 rounded-xl px-3.5 py-2.5">
+            <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-indigo-700 shrink-0"></i>
+            <span>Hướng dẫn: Quý vị có thể <strong>bấm trực tiếp vào từng khung nội dung</strong> bên dưới để nghe đọc âm thanh riêng khoản đó.</span>
+          </div>
+
+          <!-- Article Text Clauses -->
+          <div id="articleClauses" class="space-y-3 text-slate-800 text-sm sm:text-base leading-relaxed"></div>
+
+          <!-- Feedback Controls -->
+          <div class="pt-4 border-t border-slate-100 space-y-4">
+            <div class="text-sm font-bold text-slate-900">Ý kiến của đại diện hộ gia đình đối với mục này:</div>
+
+            <button id="agreeBtn" type="button"
+              class="w-full flex items-center justify-between gap-3 px-5 py-4 rounded-xl border-2 text-left transition cursor-pointer border-sky-200 bg-sky-50/60 hover:bg-sky-50 text-sky-950">
+              <div class="flex items-center gap-3">
+                <div id="agreeCheckCircle" class="w-7 h-7 rounded-full border-2 border-sky-500 flex items-center justify-center bg-white shrink-0 transition">
+                  <i id="agreeCheckIcon" data-lucide="check" class="w-4 h-4 text-sky-700 opacity-0 transition"></i>
+                </div>
+                <div>
+                  <div class="font-extrabold text-base">Thống nhất</div>
+                  <div class="text-xs text-sky-800/80">Tôi đồng ý hoàn toàn với nội dung mục này</div>
+                </div>
+              </div>
+              <span id="agreeTag" class="hidden text-xs font-bold px-2.5 py-1 rounded-full bg-sky-600 text-white shrink-0">Đã chọn</span>
+            </button>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label for="feedbackInput" class="text-sm font-semibold text-slate-700 flex items-center gap-1.5">
+                  <i data-lucide="pen-line" class="w-4 h-4 text-indigo-700"></i>
+                  Hoặc nhập ý kiến góp ý / điều chỉnh:
+                </label>
+                <button id="micFeedbackBtn" type="button"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold border border-indigo-200 bg-indigo-50 text-indigo-800 hover:bg-indigo-100 transition cursor-pointer">
+                  <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                  <span id="micFeedbackLabel">Nói góp ý</span>
+                </button>
+              </div>
+              <textarea id="feedbackInput" rows="3"
+                placeholder="Nhập nội dung góp ý, đề xuất sửa đổi hoặc bổ sung..."
+                class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 transition resize-y"></textarea>
+              <p class="text-xs text-slate-500">
+                Khi bấm vào ô góp ý, hệ thống sẽ phát lời mời: <em>"Xin mời góp ý"</em>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Navigation -->
+          <div class="flex items-center justify-between gap-3 pt-2">
+            <button id="prevArticleBtn" type="button"
+              class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              <span>Quay lại</span>
+            </button>
+
+            <button id="nextArticleBtn" type="button"
+              class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-base shadow-sm transition cursor-pointer">
+              <span id="nextArticleLabel">Tiếp theo</span>
+              <i id="nextArticleIcon" data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: THANK YOU & SUMMARY -->
+    <section id="screenDone" class="hidden fade-in">
+      <div class="bg-white rounded-2xl border border-sky-100 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-br from-sky-700 via-indigo-700 to-indigo-800 text-white px-6 py-8 sm:px-8 sm:py-10 text-center">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-white/15 flex items-center justify-center mb-4">
+            <i data-lucide="heart-handshake" class="w-8 h-8 text-white"></i>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">Xin chân thành cảm ơn!</h2>
+          <p class="mt-3 text-sky-50 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+            Khu phố 5 trân trọng ghi nhận ý kiến đóng góp quý báu của đại diện hộ gia đình
+            <strong id="doneAddressText" class="text-white underline decoration-white/40 underline-offset-4"></strong>
+            đối với Dự thảo Quy ước cộng đồng năm 2027. Mọi ý kiến sẽ được tổng hợp nghiêm túc, công khai để xây dựng khu phố ngày càng văn minh, đoàn kết và an toàn.
+          </p>
+          <div class="mt-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 text-xs font-semibold text-sky-50">
+            <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+            <span>Thời gian ghi nhận: <strong id="doneTimestampText"></strong></span>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- Sync Status Banner -->
+          <div id="syncStatusBox" class="rounded-xl p-4 border flex items-start gap-3 bg-slate-50 border-slate-200 text-slate-700 text-sm">
+            <i id="syncStatusIcon" data-lucide="check-circle-2" class="w-5 h-5 text-sky-600 shrink-0 mt-0.5"></i>
+            <div class="space-y-1 flex-1">
+              <div id="syncStatusTitle" class="font-bold text-slate-900">Đã lưu góp ý trên thiết bị này</div>
+              <div id="syncStatusDesc" class="text-xs sm:text-sm text-slate-600"></div>
+            </div>
+            <button id="retrySyncBtn" type="button" class="hidden px-3 py-1.5 rounded-lg bg-indigo-700 text-white text-xs font-bold hover:bg-indigo-800 cursor-pointer shrink-0">Gửi lại</button>
+          </div>
+
+          <!-- Stats Row -->
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="rounded-xl bg-sky-50 border border-sky-100 p-3.5">
+              <div id="statAgree" class="text-2xl font-extrabold text-sky-700">0</div>
+              <div class="text-xs font-semibold text-sky-900/80 mt-0.5">Mục thống nhất</div>
+            </div>
+            <div class="rounded-xl bg-amber-50 border border-amber-100 p-3.5">
+              <div id="statFeedback" class="text-2xl font-extrabold text-amber-700">0</div>
+              <div class="text-xs font-semibold text-amber-900/80 mt-0.5">Mục có góp ý</div>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+              <div id="statSkipped" class="text-2xl font-extrabold text-slate-600">0</div>
+              <div class="text-xs font-semibold text-slate-600 mt-0.5">Chưa chọn</div>
+            </div>
+          </div>
+
+          <!-- Actions (public view: no report/Sheet buttons exposed) -->
+          <div class="flex flex-wrap gap-2.5">
+            <button id="readThanksBtn" type="button"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800 font-semibold text-sm hover:bg-indigo-100 transition cursor-pointer">
+              <i data-lucide="volume-2" class="w-4 h-4"></i>
+              <span>Nghe lời cảm ơn</span>
+            </button>
+            <button id="copyRowBtn" type="button" class="hidden" aria-hidden="true" tabindex="-1"></button>
+            <button id="downloadOneCsvBtn" type="button" class="hidden" aria-hidden="true" tabindex="-1"></button>
+          </div>
+
+          <!-- Summary Table -->
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 mb-2.5">Tóm tắt ý kiến đã ghi nhận (15 điều)</h3>
+            <div class="border border-slate-200 rounded-xl overflow-hidden divide-y divide-slate-100" id="summaryList"></div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <button id="newSubmissionBtn" type="button"
+              class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-base shadow-sm transition cursor-pointer">
+              <i data-lucide="plus-circle" class="w-5 h-5"></i>
+              <span>Ghi nhận hộ dân tiếp theo</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ADMIN / GOOGLE SHEET DRAWER MODAL -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-2xl max-h-[90vh] rounded-t-2xl sm:rounded-2xl shadow-xl flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <i data-lucide="sheet" class="w-5 h-5 text-sky-700"></i>
+          <h3 class="font-extrabold text-slate-900 text-base sm:text-lg">Quản lý & Kết nối Google Sheet</h3>
+        </div>
+        <button id="closeAdminBtn" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-5 text-sm">
+        <!-- Sheet link -->
+        <div class="rounded-xl bg-sky-50 border border-sky-200 p-4">
+          <div class="font-bold text-sky-950">Google Sheet dành riêng cho Khu phố 5</div>
+          <div class="text-xs text-sky-800 mt-0.5">Tạo một bảng tính mới gồm tab <strong>Đóng góp</strong> (17 cột: Địa chỉ, Điều 1 → Điều 15, Thời gian đóng góp), dán mã Apps Script bên dưới để nhận dữ liệu riêng biệt với Khu phố 5.</div>
+        </div>
+
+        <!-- Apps Script URL config -->
+        <div class="space-y-2.5">
+          <label for="scriptUrlInput" class="block font-bold text-slate-900">Tự động đẩy dữ liệu về Sheet (Google Apps Script URL)</label>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Để mỗi lượt góp ý từ điện thoại người dân tự động ghi thành 1 dòng mới vào tab <strong>Đóng góp</strong> của Google Sheet trên Drive, Trưởng khu phố dán mã Apps Script bên dưới vào Sheet rồi dán đường dẫn <code>/exec</code> vào đây.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="scriptUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec"
+              class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+            <button id="saveScriptUrlBtn" type="button"
+              class="px-4 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs sm:text-sm cursor-pointer shrink-0">
+              Lưu kết nối
+            </button>
+          </div>
+          <div id="scriptUrlStatus" class="text-xs text-slate-500"></div>
+        </div>
+
+        <!-- Copyable Code.gs -->
+        <details class="rounded-xl border border-slate-200 bg-slate-50 overflow-hidden">
+          <summary class="px-4 py-3 font-semibold text-slate-800 cursor-pointer hover:bg-slate-100 select-none">
+            Xem mã Google Apps Script kết nối tự động (Code.gs)
+          </summary>
+          <div class="px-4 pb-4 space-y-2.5 border-t border-slate-200 pt-3">
+            <ol class="list-decimal list-inside text-xs text-slate-600 space-y-1">
+              <li>Mở Google Sheet <strong>Đóng góp quy ước 2027</strong>.</li>
+              <li>Chọn <strong>Tiện ích mở rộng → Apps Script</strong>.</li>
+              <li>Dán đoạn mã dưới đây, bấm <strong>Triển khai → Tùy chọn triển khai mới → Ứng dụng web</strong>.</li>
+              <li>Chọn quyền truy cập <strong>Bất kỳ ai</strong>, triển khai và sao chép URL <code>/exec</code> dán vào ô phía trên.</li>
+            </ol>
+            <div class="relative">
+              <pre id="appsScriptCode" class="p-3 rounded-lg bg-slate-900 text-sky-200 text-[11px] overflow-x-auto leading-relaxed">function normalizeAddr(s) {
+  return String(s || '')
+    .toLowerCase()
+    .replace(/,\s*khu phố\s*0?5.*$/i, '')
+    .replace(/\bđường\b/gi, '')
+    .replace(/(?&lt;![.,:\d])0+([1-9]\d*)(?!\d)/g, '$1')
+    .replace(/[.,;]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var data = JSON.parse(e.postData.contents);
+    var normTarget = normalizeAddr(data.address);
+
+    // 1. Chống góp ý trùng lặp (mỗi địa chỉ chỉ 1 lần)
+    var sheet = ss.getSheetByName('Đóng góp');
+    if (sheet.getLastRow() &gt; 1) {
+      var existing = sheet.getRange(2, 1, sheet.getLastRow() - 1, 1).getValues();
+      var duplicated = existing.some(function(r) { return normalizeAddr(r[0]) === normTarget; });
+      if (duplicated) {
+        return ContentService.createTextOutput(JSON.stringify({ ok: false, reason: 'duplicate' }))
+          .setMimeType(ContentService.MimeType.JSON);
+      }
+    }
+
+    // 2. Ghi dòng mới
+    var row = [data.address || ''];
+    for (var i = 1; i &lt;= 15; i++) {
+      row.push((data.answers &amp;&amp; data.answers[i]) ? data.answers[i] : '');
+    }
+    row.push(data.timestamp || Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm:ss'));
+    sheet.appendRow(row);
+    return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}</pre>
+              <button id="copyScriptBtn" type="button"
+                class="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold cursor-pointer">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                Sao chép mã Apps Script
+              </button>
+            </div>
+          </div>
+        </details>
+
+        <!-- Local Submissions List -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-bold text-slate-900">Danh sách đã lưu trên thiết bị (<span id="adminTotalCount">0</span> hộ)</h4>
+            <div class="flex gap-2">
+              <button id="exportAllCsvBtn" type="button"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 border border-sky-200 text-sky-800 text-xs font-bold hover:bg-sky-100 cursor-pointer">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                Xuất tất cả CSV
+              </button>
+              <button id="clearAllBtn" type="button"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold hover:bg-rose-100 cursor-pointer">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                Xóa bộ nhớ
+              </button>
+            </div>
+          </div>
+          <div id="adminList" class="border border-slate-200 rounded-xl divide-y divide-slate-100 max-h-56 overflow-y-auto"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Clear Modal -->
+  <div id="confirmClearModal" class="fixed inset-0 z-[60] hidden bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-xl">
+      <div class="font-bold text-slate-900 text-base">Xác nhận xóa danh sách tạm?</div>
+      <p class="text-sm text-slate-600">Hành động này sẽ xóa toàn bộ các lượt góp ý lưu tạm trên trình duyệt này. Dữ liệu đã gửi lên Google Sheet vẫn giữ nguyên.</p>
+      <div class="flex justify-end gap-2">
+        <button id="cancelClearBtn" type="button" class="px-4 py-2 rounded-lg border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50 cursor-pointer">Hủy</button>
+        <button id="confirmClearBtn" type="button" class="px-4 py-2 rounded-lg bg-rose-600 text-white text-sm font-semibold hover:bg-rose-700 cursor-pointer">Xóa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="appFooter" class="py-5 text-center text-xs text-slate-500 px-4 select-none">
+    Dự thảo Quy ước cộng đồng dân cư Khu phố 5 • Phường Tân Sơn Nhì, TP. Hồ Chí Minh
+  </footer>
+
+  <script>
+    const SHEET_URL = '';
+    const STORAGE_KEY_RECORDS = 'kp05_quyuoc_2027_records';
+    const DEFAULT_SCRIPT_URL = '';
+    const STORAGE_KEY_SCRIPT_URL = 'kp05_quyuoc_2027_script_url';
+    const STORAGE_KEY_INVITE_LIST = 'kp05_quyuoc_2027_invite_list';
+    const CONFERENCE_INVITE_TEXT = 'Nếu Quý vị muốn đóng góp ý kiến bổ sung, kính đề nghị liên hệ trực tiếp Ban Điều hành Khu phố 5 hoặc tham gia Hội nghị Nhân dân.';
+
+    function normalizeAddressKey(addr) {
+      return String(addr || '')
+        .toLowerCase()
+        .replace(/,\s*khu phố\s*0?5.*$/i, '')
+        .replace(/\bđường\b/gi, '')
+        .replace(/(?<![.,:\d])0+([1-9]\d*)(?!\d)/g, '$1')
+        .replace(/[.,;]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function loadInviteList() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_INVITE_LIST);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveInviteList(lines) {
+      const cleaned = lines.map(l => l.trim()).filter(Boolean);
+      try {
+        localStorage.setItem(STORAGE_KEY_INVITE_LIST, JSON.stringify(cleaned));
+      } catch (e) {}
+      return cleaned;
+    }
+
+    function isAddressSubmitted(fullAddress) {
+      const key = normalizeAddressKey(fullAddress);
+      return loadRecords().some(r => normalizeAddressKey(r.address) === key);
+    }
+
+    function isAddressInvited(fullAddress) {
+      const list = loadInviteList();
+      if (list.length === 0) return true; // Chưa nạp danh sách thư mời -> chưa khóa chặn
+      const key = normalizeAddressKey(fullAddress);
+      return list.some(item => normalizeAddressKey(item) === key);
+    }
+
+    const ARTICLES = [
+      {
+        id: 1,
+        chapter: 'Chương I — Quy định chung',
+        title: 'Điều 1. Đặc điểm tình hình và mục đích',
+        clauses: [
+          '1. Khu phố 5 có diện tích tự nhiên 55.161 m², với 890 hộ dân, khoảng 2.102 nhân khẩu, phân bố tại 7 cụm dân cư. Đặc biệt, khu phố có 568 hộ tạm trú, chiếm gần 64% tổng số hộ; có 02 khu lưu trú văn hóa thanh niên công nhân, và một số khu nhà trọ, 02 cơ sở giáo dục cùng nhiều cơ sở kinh doanh, dịch vụ.',
+          '2. Quy ước xác lập các quy tắc ứng xử và biện pháp tự quản phù hợp với đặc điểm địa bàn, phát huy truyền thống tốt đẹp, nâng cao chất lượng đời sống và sự gắn kết cộng đồng.',
+          '3. Khu phố 5 tập trung phát huy tinh thần đoàn kết trong khu phố, tinh thần tương ái, tương trợ lẫn nhau vượt khó, cùng phát triển vì một khu phố văn minh, hiện đại, đáng sống.'
+        ]
+      },
+      {
+        id: 2,
+        chapter: 'Chương I — Quy định chung',
+        title: 'Điều 2. Phạm vi, đối tượng và nguyên tắc thực hiện',
+        clauses: [
+          '1. Quy ước áp dụng đối với cộng đồng dân cư khu phố; khuyến khích các tổ chức, cơ sở kinh doanh và cá nhân khác hoạt động trên địa bàn tôn trọng, hưởng ứng các nội dung phù hợp.',
+          '2. Thực hiện trên tinh thần tự nguyện, tự giác, dân chủ, công khai, minh bạch; tôn trọng quyền con người, quyền công dân, sự đa dạng văn hóa, tín ngưỡng, tôn giáo; không phân biệt đối xử.',
+          '3. Không đặt ra quy định trái pháp luật, không lặp lại các quy định pháp luật một cách máy móc, không đặt ra phí, lệ phí, phạt tiền hoặc phạt vật chất khác.',
+          '4. Các nghĩa vụ theo pháp luật được thực hiện theo quy định hiện hành; các hoạt động vận động, mô hình tự quản được lựa chọn phù hợp với điều kiện thực tế và sự thống nhất của cộng đồng dân cư.'
+        ]
+      },
+      {
+        id: 3,
+        chapter: 'Chương II — Xây dựng đời sống văn hóa và phát triển cộng đồng dân cư',
+        title: 'Điều 3. Thực hiện dân chủ ở cơ sở và tham gia xây dựng chính quyền',
+        clauses: [
+          '1. Tích cực tham gia họp, sinh hoạt cộng đồng, góp ý xây dựng chính quyền; phát huy quyền bàn, quyết định, kiểm tra, giám sát theo quy định, thực hiện phương châm “Dân biết, dân bàn, dân làm, dân kiểm tra, dân giám sát, dân thụ hưởng”.',
+          '2. Các khoản đóng góp xây dựng công trình chung được cộng đồng bàn, quyết định theo pháp luật; các khoản vận động tự nguyện không áp đặt mức đóng góp. Công khai việc tiếp nhận, quản lý, sử dụng nguồn lực cộng đồng.',
+          '3. Khuyến khích phản ánh những vấn đề phát sinh tại địa bàn; Trưởng khu phố phối hợp Trưởng ban công tác Mặt trận tổng hợp, chuyển kiến nghị đến cơ quan có thẩm quyền, theo dõi và thông tin kết quả.',
+          '4. Tuyên truyền, hỗ trợ người dân thực hiện quyền, nghĩa vụ công dân, hưởng ứng các phong trào thi đua phù hợp.',
+          '5. Trưởng khu phố phối hợp Ban công tác Mặt trận tiếp nhận phản ánh trực tiếp, qua điện thoại hoặc kênh thông tin cộng đồng; công khai nội dung được phép công khai tại điểm sinh hoạt và bằng hình thức phù hợp, không loại trừ người không dùng điện thoại thông minh.'
+        ]
+      },
+      {
+        id: 4,
+        chapter: 'Chương II — Xây dựng đời sống văn hóa và phát triển cộng đồng dân cư',
+        title: 'Điều 4. Xây dựng gia đình văn hóa, khu phố văn hóa và Không gian văn hóa Hồ Chí Minh',
+        clauses: [
+          '1. Xây dựng gia đình no ấm, tiến bộ, hạnh phúc, văn minh; ông bà, cha mẹ mẫu mực, con cháu hiếu thảo; tôn trọng bình đẳng giới, phòng ngừa bạo lực gia đình, gìn giữ truyền thống gia đình, dòng họ.',
+          '2. Vận động các hộ gia đình phấn đấu đạt danh hiệu Gia đình văn hóa, xây dựng Khu phố văn hóa theo tiêu chuẩn hiện hành; tích cực tham gia phong trào Toàn dân đoàn kết xây dựng đời sống văn hóa.',
+          '3. Khuyến khích xây dựng Không gian văn hóa Hồ Chí Minh tại địa điểm phù hợp; học tập và làm theo tư tưởng, đạo đức, phong cách Hồ Chí Minh thông qua việc làm thiết thực, giữ gìn đoàn kết, thực hành tiết kiệm, giúp đỡ cộng đồng.',
+          '4. Bảo tồn, phát huy giá trị di sản, truyền thống lịch sử, văn hóa; tham gia các hoạt động văn nghệ, thể dục, thể thao, câu lạc bộ phù hợp.',
+          '5. Khuyến khích tổ chức sinh hoạt văn nghệ, thể thao, đọc sách và hoạt động tìm hiểu lịch sử, truyền thống, Không gian văn hóa Hồ Chí Minh phù hợp điều kiện thực tế, trên cơ sở tự nguyện.'
+        ]
+      },
+      {
+        id: 5,
+        chapter: 'Chương II — Xây dựng đời sống văn hóa và phát triển cộng đồng dân cư',
+        title: 'Điều 5. Nếp sống văn minh trong việc cưới, việc tang, lễ hội và sinh hoạt cộng đồng',
+        clauses: [
+          '1. Khuyến khích tổ chức việc cưới trang trọng, vui tươi, tiết kiệm, phù hợp điều kiện gia đình; giữ thông thoáng lối đi chung, hạn chế tiếng ồn ảnh hưởng hàng xóm.',
+          '2. Tổ chức việc tang chu đáo, trang nghiêm, tiết kiệm, bảo đảm vệ sinh; vận động không rải vàng mã, tiền trên đường đưa tang; khuyến khích hỏa táng, điện táng phù hợp nguyện vọng gia đình.',
+          '3. Tôn trọng sinh hoạt tín ngưỡng, tôn giáo hợp pháp; vận động loại bỏ tập tục lạc hậu, mê tín dị đoan; hưởng ứng treo cờ Tổ quốc đúng quy cách vào các dịp lễ, Tết theo thông báo của địa phương.',
+          '4. Ứng xử lịch sự, tôn trọng hàng xóm, giữ gìn sự yên tĩnh trong mọi thời điểm, đặc biệt từ 22 giờ đến 06 giờ sáng hôm sau; chủ động trao đổi khi tổ chức sinh hoạt có thể ảnh hưởng các hộ xung quanh.',
+          '5. Khi tổ chức sinh hoạt đông người, gia đình chủ động trao đổi với các hộ liền kề, bố trí âm thanh hợp lý và giữ lối đi chung thông thoáng; vận động giúp đỡ gia đình có việc hiếu, hỷ khi được đề nghị.'
+        ]
+      },
+      {
+        id: 6,
+        chapter: 'Chương II — Xây dựng đời sống văn hóa và phát triển cộng đồng dân cư',
+        title: 'Điều 6. Phát triển kinh tế, giảm nghèo và an sinh xã hội',
+        clauses: [
+          '1. Khuyến khích lao động, sản xuất, kinh doanh hợp pháp, thực hành tiết kiệm; xây dựng văn hóa kinh doanh trung thực, văn minh, tôn trọng người tiêu dùng.',
+          '2. Chia sẻ thông tin việc làm, học nghề, hỗ trợ sinh kế; phối hợp cung cấp thông tin trung thực khi rà soát hộ nghèo, hộ cận nghèo và thực hiện chính sách an sinh.',
+          '3. Thăm hỏi, hỗ trợ gia đình chính sách, người cao tuổi, người khuyết tật, người có hoàn cảnh khó khăn; hưởng ứng các hoạt động đền ơn đáp nghĩa, từ thiện trên tinh thần tự nguyện, công khai, không phân biệt đối xử.',
+          '4. Khuyến khích các hộ chia sẻ thông tin tuyển dụng, học nghề đáng tin cậy; thăm hỏi, hỗ trợ kịp thời hộ khó khăn bằng nguồn lực tự nguyện, công khai và đúng đối tượng.'
+        ]
+      },
+      {
+        id: 7,
+        chapter: 'Chương II — Xây dựng đời sống văn hóa và phát triển cộng đồng dân cư',
+        title: 'Điều 7. Khuyến học, chăm sóc sức khỏe và bảo vệ trẻ em',
+        clauses: [
+          '1. Phát huy phong trào khuyến học, khuyến tài, học tập suốt đời; vận động, hỗ trợ trẻ em trong độ tuổi đi học, động viên học sinh có thành tích và giúp đỡ trẻ có nguy cơ bỏ học.',
+          '2. Tạo điều kiện để trẻ em được chăm sóc, học tập, vui chơi và phát triển toàn diện; chủ động phòng ngừa, kịp thời thông tin đến cơ quan có thẩm quyền khi phát hiện nguy cơ bạo lực, xâm hại hoặc bóc lột trẻ em.',
+          '3. Khuyến khích rèn luyện sức khỏe, tham gia tiêm chủng, khám sức khỏe định kỳ, phòng chống dịch bệnh, bảo đảm an toàn thực phẩm; hỗ trợ người dân tiếp cận bảo hiểm y tế, bảo hiểm xã hội phù hợp quy định.',
+          '4. Vận động xây dựng nhóm khuyến học, hỗ trợ học sinh khó khăn; phối hợp truyền thông về phòng bệnh, sức khỏe cộng đồng và bảo vệ trẻ em khi có điều kiện.'
+        ]
+      },
+      {
+        id: 8,
+        chapter: 'Chương II — Xây dựng đời sống văn hóa và phát triển cộng đồng dân cư',
+        title: 'Điều 8. Chuyển đổi số và văn hóa ứng xử trên môi trường số',
+        clauses: [
+          '1. Khuyến khích học kỹ năng số, sử dụng dịch vụ công trực tuyến, định danh điện tử, thanh toán không dùng tiền mặt và các nền tảng số hợp pháp phù hợp điều kiện cá nhân.',
+          '2. Hỗ trợ người cao tuổi, người khuyết tật và người gặp khó khăn tiếp cận công nghệ; không lấy việc sử dụng thiết bị số hoặc tham gia nhóm trực tuyến làm điều kiện tiếp cận thông tin, dịch vụ công.',
+          '3. Khuyến khích tham gia kênh thông tin chính thức của phường, khu phố; kiểm chứng thông tin trước khi chia sẻ, ứng xử văn minh, bảo vệ dữ liệu cá nhân, cảnh báo lừa đảo trực tuyến.',
+          '4. Khuyến khích người am hiểu công nghệ hướng dẫn người cần hỗ trợ sử dụng dịch vụ công trực tuyến và nhận biết lừa đảo; duy trì đồng thời kênh thông báo trực tiếp hoặc niêm yết.'
+        ]
+      },
+      {
+        id: 9,
+        chapter: 'Chương III — Xây dựng đô thị văn minh, an toàn và bảo vệ môi trường',
+        title: 'Điều 9. Giữ gìn an ninh, trật tự và phát huy mô hình tự quản',
+        clauses: [
+          '1. Hưởng ứng phong trào Toàn dân bảo vệ an ninh Tổ quốc; chủ động bảo vệ tài sản, phối hợp phát hiện và thông tin về nguy cơ mất an ninh, trật tự đến Công an phường hoặc lực lượng có liên quan.',
+          '2. Vận động chủ nhà trọ, người thuê trọ phối hợp thực hiện quy định về cư trú, giữ gìn đoàn kết, vệ sinh và an toàn chung.',
+          '3. Khuyến khích các mô hình tự quản, camera an ninh phù hợp điều kiện địa bàn, bảo đảm quyền riêng tư và quy định về dữ liệu cá nhân; không tự ý xử lý người bị nghi vi phạm.',
+          '4. Khuyến khích từng tuyến hẻm, cụm hộ, nhà trọ xây dựng hình thức phối hợp tự quản phù hợp; trao đổi thông tin về nguy cơ mất an toàn với cơ quan chức năng, không tự ý thu thập hoặc công khai dữ liệu cá nhân.'
+        ]
+      },
+      {
+        id: 10,
+        chapter: 'Chương III — Xây dựng đô thị văn minh, an toàn và bảo vệ môi trường',
+        title: 'Điều 10. An toàn giao thông, phòng cháy, chữa cháy và cứu nạn, cứu hộ',
+        clauses: [
+          '1. Xây dựng văn hóa giao thông, nhường nhịn, hỗ trợ người gặp khó khăn; giữ thông thoáng đường, hẻm, lối đi chung, lối thoát nạn.',
+          '2. Chủ động kiểm tra an toàn điện, nguồn nhiệt, trang bị phương tiện chữa cháy phù hợp; tìm hiểu kỹ năng thoát nạn, tham gia tập huấn và mô hình Tổ liên gia an toàn phòng cháy, chữa cháy khi phù hợp.',
+          '3. Kịp thời thông báo nguy cơ cháy, nổ, tai nạn cho cơ quan chức năng; hỗ trợ nhau trong tình huống khẩn cấp trong phạm vi an toàn.',
+          '4. Khuyến khích các hộ cùng rà soát lối thoát nạn, điểm nguy cơ cháy và phương án hỗ trợ người yếu thế; phối hợp lực lượng chức năng khi tổ chức tập huấn hoặc mô hình an toàn phòng cháy, chữa cháy.'
+        ]
+      },
+      {
+        id: 11,
+        chapter: 'Chương III — Xây dựng đô thị văn minh, an toàn và bảo vệ môi trường',
+        title: 'Điều 11. Nếp sống văn minh đô thị và bảo vệ môi trường',
+        clauses: [
+          '1. Giữ vệ sinh trước nhà, đường, hẻm; phối hợp phân loại chất thải tại nguồn, giao rác đúng nơi, đúng giờ thu gom; hưởng ứng tổng vệ sinh, Ngày Chủ nhật xanh và xây dựng tuyến hẻm xanh - sạch - đẹp - an toàn.',
+          '2. Khuyến khích giảm nhựa dùng một lần, tái sử dụng, tiết kiệm điện, nước, chăm sóc cây xanh phù hợp không gian đô thị; bảo vệ công viên, thiết bị thể thao, chiếu sáng và tài sản chung.',
+          '3. Vận động hộ kinh doanh giữ mỹ quan, vệ sinh, lối đi chung; phối hợp phát hiện, phản ánh quảng cáo sai quy định, xây dựng trái phép, lấn chiếm, ngập nước, tồn đọng rác và hư hỏng hạ tầng đến cơ quan thẩm quyền.',
+          '4. Chăm sóc, quản lý vật nuôi an toàn, vệ sinh; chủ động thu dọn chất thải vật nuôi, phòng ngừa nguy cơ ảnh hưởng cộng đồng.',
+          '5. Khuyến khích Nhân dân góp ý, giám sát công trình công cộng theo quy định, bảo vệ thành quả đầu tư và các mô hình chuyển đổi xanh tại địa bàn.',
+          '6. Vận động các hộ phối hợp giữ sạch đoạn đường, hẻm trước nhà; thống nhất hoạt động vệ sinh cộng đồng phù hợp lịch thu gom rác thực tế, không áp đặt nghĩa vụ đóng góp hoặc tham gia.'
+        ]
+      },
+      {
+        id: 12,
+        chapter: 'Chương III — Xây dựng đô thị văn minh, an toàn và bảo vệ môi trường',
+        title: 'Điều 12. Đoàn kết cộng đồng và hòa giải ở cơ sở',
+        clauses: [
+          '1. Tôn trọng sự khác biệt, giúp đỡ hàng xóm, xây dựng quan hệ đoàn kết giữa người dân thường trú, tạm trú và người sinh sống tại địa bàn.',
+          '2. Khi phát sinh mâu thuẫn thuộc phạm vi hòa giải ở cơ sở, khuyến khích các bên trao đổi hoặc đề nghị Tổ hòa giải hỗ trợ trên tinh thần tự nguyện, khách quan, tôn trọng quyền và lợi ích hợp pháp.',
+          '3. Việc hòa giải không hạn chế quyền khiếu nại, tố cáo, kiến nghị, phản ánh hoặc yêu cầu cơ quan có thẩm quyền bảo vệ quyền, lợi ích hợp pháp.',
+          '4. Khuyến khích hoạt động giao lưu, tương trợ giữa các hộ thường trú, tạm trú; khi có bất đồng, ưu tiên đối thoại ôn hòa hoặc đề nghị Tổ hòa giải hỗ trợ theo quy định.'
+        ]
+      },
+      {
+        id: 13,
+        chapter: 'Chương IV — Tổ chức thực hiện',
+        title: 'Điều 13. Trách nhiệm tổ chức thực hiện và giám sát',
+        clauses: [
+          '1. Trưởng khu phố phối hợp Trưởng ban công tác Mặt trận, dưới sự lãnh đạo của cấp ủy chi bộ, tuyên truyền, phổ biến, niêm yết Quy ước đã được công nhận tại địa điểm sinh hoạt cộng đồng và bằng hình thức phù hợp theo quy định.',
+          '2. Các hộ gia đình, cá nhân tích cực tìm hiểu, tự giác thực hiện, nhắc nhở nhau trên tinh thần xây dựng; tham gia góp ý, giám sát và đề xuất hoàn thiện Quy ước.',
+          '3. Tổ hòa giải và người có uy tín vận dụng các nội dung phù hợp của Quy ước khi hỗ trợ hòa giải theo pháp luật. Hằng năm, khu phố tổ chức đánh giá kết quả thực hiện, công khai những nội dung cần cải thiện.',
+          '4. Trưởng khu phố phối hợp Ban công tác Mặt trận và các đoàn thể theo dõi phản ánh, tổng hợp mô hình tự quản, công khai kết quả phù hợp và lấy ý kiến đánh giá hằng năm.'
+        ]
+      },
+      {
+        id: 14,
+        chapter: 'Chương IV — Tổ chức thực hiện',
+        title: 'Điều 14. Biểu dương, động viên và nhắc nhở',
+        clauses: [
+          '1. Hộ gia đình, cá nhân gương mẫu, có đóng góp tích cực được cộng đồng biểu dương, động viên; đề nghị khen thưởng theo quy định khi đủ điều kiện.',
+          '2. Trường hợp chưa thực hiện tốt Quy ước, ưu tiên gặp gỡ, tuyên truyền, vận động, hỗ trợ khắc phục; không bêu tên, xúc phạm danh dự, nhân phẩm, công khai trái phép thông tin cá nhân hoặc áp dụng chế tài trái pháp luật.',
+          '3. Trường hợp có dấu hiệu vi phạm pháp luật, phản ánh đến cơ quan có thẩm quyền. Việc xét tặng danh hiệu văn hóa, khen thưởng thực hiện theo tiêu chuẩn, trình tự, thẩm quyền hiện hành; không tự đặt thêm điều kiện loại trừ.',
+          '4. Khuyến khích biểu dương gương người tốt, việc tốt trong sinh hoạt cộng đồng; nhắc nhở riêng, tôn trọng danh dự và quyền riêng tư, không áp dụng phạt tiền hay phạt vật chất.'
+        ]
+      },
+      {
+        id: 15,
+        chapter: 'Chương IV — Tổ chức thực hiện',
+        title: 'Điều 15. Hiệu lực thực hiện, sửa đổi, bổ sung và thay thế',
+        clauses: [
+          '1. Quy ước gồm 04 chương, 15 điều, có hiệu lực kể từ ngày được Ủy ban nhân dân phường Tân Sơn Nhì công nhận.',
+          '2. Khi nội dung không còn phù hợp, cộng đồng dân cư xem xét sửa đổi, bổ sung hoặc thay thế theo trình tự, thủ tục pháp luật quy định.',
+          '3. Việc tạm ngừng thực hiện, bãi bỏ toàn bộ hoặc một phần Quy ước thực hiện theo quy định pháp luật.'
+        ]
+      }
+    ];
+
+    // App State
+    let state = {
+      screen: 'welcome',
+      address: '',
+      currentIndex: 0,
+      answers: {}, // { [id]: string } -> 'Thống nhất' or feedback text
+      autoRead: true,
+      speechRate: 1.0,
+      lastSubmission: null,
+      lastPromptTime: 0
+    };
+
+    const speeds = [1.0, 1.2, 2.0];
+    let speechSupported = 'speechSynthesis' in window;
+    let viVoice = null;
+    let isSpeaking = false;
+    let isPaused = false;
+    let activeRecognition = null;
+    let toastTimer = null;
+
+    // Storage helpers (wrapped in try/catch)
+    function loadRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_RECORDS);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveRecords(records) {
+      try {
+        localStorage.setItem(STORAGE_KEY_RECORDS, JSON.stringify(records));
+      } catch (e) {}
+      updateSavedBadge();
+    }
+
+    function loadScriptUrl() {
+      try {
+        return localStorage.getItem(STORAGE_KEY_SCRIPT_URL) || DEFAULT_SCRIPT_URL;
+      } catch (e) {
+        return DEFAULT_SCRIPT_URL;
+      }
+    }
+
+    function saveScriptUrl(url) {
+      try {
+        localStorage.setItem(STORAGE_KEY_SCRIPT_URL, url.trim());
+      } catch (e) {}
+    }
+
+    function updateSavedBadge() {
+      const count = loadRecords().length;
+      document.getElementById('savedCountBadge').textContent = String(count);
+      document.getElementById('adminTotalCount').textContent = String(count);
+    }
+
+    // Toast
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    // Escape HTML
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    // Vietnamese Timestamp
+    function formatVnTimestamp(date) {
+      const pad = n => String(n).padStart(2, '0');
+      return `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+    }
+
+    // Speech Synthesis Setup (fixed for Chrome/Safari/iOS chunking & queue)
+    let activeUtterance = null;
+    let activeAudio = null;
+    let usingCloudAudio = false;
+    let speechQueue = [];
+    let speechSessionId = 0;
+    let speechTimer = null;
+    let keepAliveTimer = null;
+    let audioCtx = null;
+
+    function buildVietnameseTtsUrl(text) {
+      return 'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=vi&q=' + encodeURIComponent(text);
+    }
+
+    function playChime() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.19);
+      } catch (e) {}
+    }
+
+    function pickVietnameseVoice() {
+      if (!speechSupported) return;
+      const voices = window.speechSynthesis.getVoices() || [];
+      viVoice =
+        voices.find(v => /vi[-_]?VN/i.test(v.lang) && /google|hoaimy|namminh|linh/i.test(v.name)) ||
+        voices.find(v => /vi[-_]?VN/i.test(v.lang)) ||
+        voices.find(v => /^vi/i.test(v.lang)) ||
+        voices.find(v => /vietnamese|tiếng việt/i.test(v.name)) ||
+        null;
+
+      const labelEl = document.getElementById('audioVoiceLabel');
+      const noticeEl = document.getElementById('voiceNoticeBox');
+      if (viVoice) {
+        if (labelEl) labelEl.textContent = `Giọng đọc tiếng Việt: ${viVoice.name}`;
+        if (noticeEl) noticeEl.classList.add('hidden');
+      } else {
+        if (labelEl) labelEl.textContent = 'Giọng đọc tiếng Việt trực tuyến (tự động)';
+        if (noticeEl) noticeEl.classList.add('hidden');
+      }
+    }
+
+    if (speechSupported) {
+      pickVietnameseVoice();
+      if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+        window.speechSynthesis.onvoiceschanged = pickVietnameseVoice;
+      }
+      // Retry voice discovery after load for mobile Safari/Chrome
+      setTimeout(pickVietnameseVoice, 600);
+      setTimeout(pickVietnameseVoice, 1500);
+    } else {
+      document.getElementById('voiceNoticeBox').classList.remove('hidden');
+    }
+
+    function updateAudioUI(statusText, playing, paused) {
+      const wave = document.getElementById('waveAnim');
+      const status = document.getElementById('audioStatusText');
+      const label = document.getElementById('playPauseLabel');
+      const icon = document.getElementById('playPauseIcon');
+      if (status) status.textContent = statusText;
+      if (wave) wave.classList.toggle('paused', !playing || paused);
+      if (label) {
+        label.textContent = playing && !paused ? 'Tạm dừng' : (paused ? 'Tiếp tục' : 'Nghe');
+      }
+      if (icon) {
+        icon.setAttribute('data-lucide', playing && !paused ? 'pause' : 'play');
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function clearSpeechTimers() {
+      if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
+      if (keepAliveTimer) { clearInterval(keepAliveTimer); keepAliveTimer = null; }
+    }
+
+    function stopSpeech() {
+      speechSessionId++;
+      speechQueue = [];
+      activeUtterance = null;
+      clearSpeechTimers();
+      if (activeAudio) {
+        try {
+          activeAudio.pause();
+          activeAudio.src = '';
+        } catch (e) {}
+        activeAudio = null;
+      }
+      usingCloudAudio = false;
+      if (speechSupported) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      isSpeaking = false;
+      isPaused = false;
+      if (typeof highlightClauseBox === 'function') highlightClauseBox(null);
+      updateAudioUI('Sẵn sàng đọc mục này', false, false);
+    }
+
+    function normalizeTextForSpeech(text) {
+      // Remove leading zeros in standalone numbers for natural Vietnamese reading (e.g. "02" -> "2", "04" -> "4", "06" -> "6")
+      // Preserves decimals, thousands separators (1.000), and clock minutes (10:05).
+      return String(text || '')
+        .replace(/(?<![.,:\d])0+([1-9]\d*)(?!\d)/g, '$1')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function splitIntoChunks(text, maxLen = 95) {
+      const clean = normalizeTextForSpeech(text);
+      if (!clean) return [];
+      const sentences = clean.split(/(?<=[.!?;:])\s+/);
+      const chunks = [];
+      let current = '';
+      for (const s of sentences) {
+        if ((current + ' ' + s).trim().length <= maxLen) {
+          current = (current + ' ' + s).trim();
+        } else {
+          if (current) chunks.push(current);
+          if (s.length <= maxLen) {
+            current = s;
+          } else {
+            // Split very long sentence by comma or words
+            const parts = s.split(/(?<=,)\s+/);
+            let sub = '';
+            for (const p of parts) {
+              if ((sub + ' ' + p).trim().length <= maxLen) {
+                sub = (sub + ' ' + p).trim();
+              } else {
+                if (sub) chunks.push(sub);
+                sub = p;
+              }
+            }
+            current = sub;
+          }
+        }
+      }
+      if (current) chunks.push(current);
+      return chunks;
+    }
+
+    function highlightClauseBox(clauseIndex) {
+      document.querySelectorAll('#articleClauses [data-clause-idx]').forEach(el => {
+        const idx = Number(el.getAttribute('data-clause-idx'));
+        if (clauseIndex !== null && idx === clauseIndex) {
+          el.classList.add('ring-2', 'ring-indigo-500', 'bg-indigo-50', 'border-indigo-300');
+          el.classList.remove('bg-slate-50', 'border-slate-100');
+        } else {
+          el.classList.remove('ring-2', 'ring-indigo-500', 'bg-indigo-50', 'border-indigo-300');
+          el.classList.add('bg-slate-50', 'border-slate-100');
+        }
+      });
+    }
+
+    function speakChunks(items, options = {}) {
+      if (speechSupported && !viVoice) pickVietnameseVoice();
+
+      const mySession = ++speechSessionId;
+      speechQueue = items
+        .map(it => typeof it === 'string' ? { text: it, clauseIdx: null, label: null } : it)
+        .filter(it => it && it.text && it.text.trim());
+      clearSpeechTimers();
+
+      if (activeAudio) {
+        try { activeAudio.pause(); activeAudio.src = ''; } catch (e) {}
+        activeAudio = null;
+      }
+      if (speechSupported) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+
+      if (speechQueue.length === 0) return;
+
+      // IMPORTANT: Never let speechSynthesis fall back to an English voice!
+      // Use native vi-VN voice if available; otherwise use Vietnamese Cloud TTS Audio.
+      usingCloudAudio = !viVoice;
+
+      let retriedOnce = false;
+      let watchdogTimer = null;
+
+      function clearWatchdog() {
+        if (watchdogTimer) { clearTimeout(watchdogTimer); watchdogTimer = null; }
+      }
+
+      function finishSession(msg) {
+        clearWatchdog();
+        clearSpeechTimers();
+        activeUtterance = null;
+        if (activeAudio) {
+          try { activeAudio.pause(); activeAudio.src = ''; } catch (e) {}
+          activeAudio = null;
+        }
+        isSpeaking = false;
+        isPaused = false;
+        highlightClauseBox(null);
+        if (!options.silentUI) updateAudioUI(msg || 'Đã đọc xong mục này', false, false);
+        if (typeof options.onEnd === 'function') options.onEnd();
+      }
+
+      function speakItemCloud(item) {
+        if (mySession !== speechSessionId) return;
+        clearWatchdog();
+        if (item.clauseIdx !== undefined) highlightClauseBox(item.clauseIdx);
+
+        const rate = options.rate || state.speechRate;
+        const audio = new Audio(buildVietnameseTtsUrl(item.text));
+        audio.playbackRate = rate;
+        audio.preload = 'auto';
+        activeAudio = audio;
+
+        let settled = false;
+        const doneAndNext = () => {
+          if (settled || mySession !== speechSessionId) return;
+          settled = true;
+          clearWatchdog();
+          retriedOnce = false;
+          speechTimer = setTimeout(speakNext, 90);
+        };
+
+        audio.onplay = () => {
+          if (mySession !== speechSessionId) return;
+          isSpeaking = true;
+          isPaused = false;
+          if (!options.silentUI) {
+            updateAudioUI(item.label || options.statusLabel || 'Đang đọc tiếng Việt...', true, false);
+          }
+        };
+        audio.onended = doneAndNext;
+        audio.onerror = () => {
+          if (settled || mySession !== speechSessionId) return;
+          clearWatchdog();
+          if (!retriedOnce) {
+            retriedOnce = true;
+            settled = true;
+            speechTimer = setTimeout(() => speakItemCloud(item), 250);
+            return;
+          }
+          // Last-resort graceful message instead of reading Vietnamese in English
+          finishSession('Cần kết nối mạng để phát giọng tiếng Việt — bấm Nghe để thử lại');
+        };
+
+        audio.play().catch(() => {
+          if (mySession !== speechSessionId || settled) return;
+          finishSession('Bấm nút Nghe để bật âm thanh tiếng Việt');
+        });
+      }
+
+      function speakItemNative(item) {
+        if (mySession !== speechSessionId) return;
+        clearWatchdog();
+        if (item.clauseIdx !== undefined) highlightClauseBox(item.clauseIdx);
+
+        const rate = options.rate || state.speechRate;
+        const utter = new SpeechSynthesisUtterance(item.text);
+        utter.lang = 'vi-VN';
+        utter.rate = rate;
+        utter.pitch = 1.0;
+        utter.volume = 1.0;
+        utter.voice = viVoice;
+        activeUtterance = utter;
+
+        let settled = false;
+        const doneAndNext = () => {
+          if (settled || mySession !== speechSessionId) return;
+          settled = true;
+          clearWatchdog();
+          retriedOnce = false;
+          speechTimer = setTimeout(speakNext, 110);
+        };
+
+        utter.onstart = () => {
+          if (mySession !== speechSessionId) return;
+          isSpeaking = true;
+          isPaused = false;
+          if (!options.silentUI) {
+            updateAudioUI(item.label || options.statusLabel || 'Đang đọc nội dung...', true, false);
+          }
+        };
+        utter.onend = doneAndNext;
+        utter.onerror = (ev) => {
+          if (settled || mySession !== speechSessionId) return;
+          if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) {
+            settled = true;
+            clearWatchdog();
+            return;
+          }
+          clearWatchdog();
+          if (!retriedOnce) {
+            retriedOnce = true;
+            settled = true;
+            speechTimer = setTimeout(() => speakItemNative(item), 220);
+            return;
+          }
+          // Fallback to cloud Vietnamese TTS if native engine fails mid-way
+          settled = true;
+          usingCloudAudio = true;
+          speakItemCloud(item);
+        };
+
+        const expectedMs = Math.max(4500, Math.round((item.text.length * 110) / Math.max(0.8, rate)) + 3000);
+        watchdogTimer = setTimeout(() => {
+          if (mySession !== speechSessionId || settled) return;
+          if (!window.speechSynthesis.paused) {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+            doneAndNext();
+          }
+        }, expectedMs);
+
+        try {
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          usingCloudAudio = true;
+          speakItemCloud(item);
+        }
+      }
+
+      function speakNext() {
+        if (mySession !== speechSessionId) return;
+        if (speechQueue.length === 0) {
+          finishSession('Đã đọc xong mục này');
+          return;
+        }
+        const nextItem = speechQueue.shift();
+        if (usingCloudAudio || !viVoice) {
+          speakItemCloud(nextItem);
+        } else {
+          speakItemNative(nextItem);
+        }
+      }
+
+      speechTimer = setTimeout(speakNext, 90);
+    }
+
+    function speakText(text, options = {}) {
+      const chunks = splitIntoChunks(text);
+      speakChunks(chunks, options);
+    }
+
+    function speakClause(article, clauseIdx) {
+      const clauseText = article.clauses[clauseIdx];
+      if (!clauseText) return;
+      const items = splitIntoChunks(clauseText).map(text => ({
+        text,
+        clauseIdx,
+        label: `Đang đọc khoản ${clauseIdx + 1}, Điều ${article.id}...`
+      }));
+      speakChunks(items, { statusLabel: `Đang đọc khoản ${clauseIdx + 1}, Điều ${article.id}...` });
+    }
+
+    function speakArticle(article) {
+      const items = [
+        ...splitIntoChunks(article.title.replace(/\./g, '. ')).map(text => ({
+          text,
+          clauseIdx: null,
+          label: `Đang đọc Điều ${article.id}...`
+        })),
+        ...article.clauses.flatMap((c, idx) =>
+          splitIntoChunks(c).map(text => ({
+            text,
+            clauseIdx: idx,
+            label: `Đang đọc khoản ${idx + 1}, Điều ${article.id}...`
+          }))
+        )
+      ];
+      speakChunks(items, { statusLabel: `Đang đọc Điều ${article.id}...` });
+    }
+
+    function speakInviteFeedback() {
+      const now = Date.now();
+      if (now - state.lastPromptTime < 1500) return;
+      state.lastPromptTime = now;
+      playChime();
+      speakText('Xin mời góp ý', { rate: 1.2, statusLabel: 'Xin mời góp ý...' });
+    }
+
+    // Screen Switching
+    function showScreen(name) {
+      state.screen = name;
+      ['Welcome', 'Address', 'Article', 'Done'].forEach(s => {
+        const el = document.getElementById('screen' + s);
+        if (el) el.classList.toggle('hidden', s.toLowerCase() !== name);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Render Article Step
+    function renderArticle() {
+      const art = ARTICLES[state.currentIndex];
+      const total = ARTICLES.length;
+
+      document.getElementById('stepCounterLabel').textContent = `Mục ${state.currentIndex + 1} / ${total}`;
+      document.getElementById('currentAddressBadge').textContent = state.address ? `Hộ: ${state.address}` : '';
+      document.getElementById('progressBar').style.width = `${Math.round(((state.currentIndex + 1) / total) * 100)}%`;
+
+      document.getElementById('chapterBadge').innerHTML = `<i data-lucide="bookmark" class="w-3.5 h-3.5"></i><span>${escapeHtml(art.chapter)}</span>`;
+      document.getElementById('articleTitle').textContent = art.title;
+
+      const clausesEl = document.getElementById('articleClauses');
+      clausesEl.innerHTML = art.clauses
+        .map((c, idx) => `<div role="button" tabindex="0" data-clause-idx="${idx}" title="Bấm để nghe đọc khoản này"
+          class="group flex items-start justify-between gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100 hover:bg-indigo-50/70 hover:border-indigo-200 transition cursor-pointer">
+          <p class="flex-1">${escapeHtml(c)}</p>
+          <span class="shrink-0 mt-0.5 inline-flex items-center justify-center w-8 h-8 rounded-lg bg-white border border-slate-200 text-indigo-700 group-hover:bg-indigo-700 group-hover:text-white group-hover:border-indigo-700 transition">
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
+          </span>
+        </div>`)
+        .join('');
+
+      clausesEl.querySelectorAll('[data-clause-idx]').forEach(box => {
+        const triggerRead = () => {
+          const idx = Number(box.getAttribute('data-clause-idx'));
+          speakClause(art, idx);
+        };
+        box.addEventListener('click', triggerRead);
+        box.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            triggerRead();
+          }
+        });
+      });
+
+      // Restore saved answer for this article
+      const saved = state.answers[art.id] || '';
+      const isAgreed = saved === 'Thống nhất';
+      updateAgreeUI(isAgreed);
+      document.getElementById('feedbackInput').value = isAgreed ? '' : saved;
+
+      // Next button label
+      const isLast = state.currentIndex === total - 1;
+      document.getElementById('nextArticleLabel').textContent = isLast ? 'Hoàn tất & Gửi góp ý' : 'Tiếp theo';
+      document.getElementById('nextArticleIcon').setAttribute('data-lucide', isLast ? 'check-circle-2' : 'arrow-right');
+
+      // Step dots
+      const dotsEl = document.getElementById('stepDots');
+      dotsEl.innerHTML = ARTICLES.map((a, idx) => {
+        const val = state.answers[a.id] || '';
+        const isCurrent = idx === state.currentIndex;
+        let cls = 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200';
+        if (val === 'Thống nhất') cls = 'bg-sky-100 text-sky-800 border-sky-300';
+        else if (val.trim()) cls = 'bg-amber-100 text-amber-800 border-amber-300';
+        if (isCurrent) cls = 'bg-indigo-700 text-white border-indigo-700 ring-2 ring-indigo-200';
+        return `<button type="button" data-jump="${idx}" class="w-7 h-7 rounded-lg border text-xs font-bold transition cursor-pointer ${cls}" title="Điều ${a.id}">${a.id}</button>`;
+      }).join('');
+
+      dotsEl.querySelectorAll('[data-jump]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopSpeech();
+          state.currentIndex = Number(btn.getAttribute('data-jump'));
+          renderArticle();
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+
+      if (state.autoRead) {
+        speakArticle(art);
+      } else {
+        stopSpeech();
+      }
+    }
+
+    function updateAgreeUI(agreed) {
+      const btn = document.getElementById('agreeBtn');
+      const circle = document.getElementById('agreeCheckCircle');
+      const icon = document.getElementById('agreeCheckIcon');
+      const tag = document.getElementById('agreeTag');
+
+      if (agreed) {
+        btn.className = 'w-full flex items-center justify-between gap-3 px-5 py-4 rounded-xl border-2 text-left transition cursor-pointer border-sky-600 bg-sky-100 text-sky-950 shadow-xs';
+        circle.className = 'w-7 h-7 rounded-full border-2 border-sky-600 flex items-center justify-center bg-sky-600 shrink-0 transition';
+        icon.className = 'w-4 h-4 text-white opacity-100 transition';
+        tag.classList.remove('hidden');
+      } else {
+        btn.className = 'w-full flex items-center justify-between gap-3 px-5 py-4 rounded-xl border-2 text-left transition cursor-pointer border-sky-200 bg-sky-50/60 hover:bg-sky-50 text-sky-950';
+        circle.className = 'w-7 h-7 rounded-full border-2 border-sky-500 flex items-center justify-center bg-white shrink-0 transition';
+        icon.className = 'w-4 h-4 text-sky-700 opacity-0 transition';
+        tag.classList.add('hidden');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Speech Recognition (Enhanced Vietnamese STT with live interim preview & diagnostics)
+    let activeVoiceBtn = null;
+
+    function setMicBtnActive(btnEl, labelEl, active, defaultLabel) {
+      if (labelEl) labelEl.textContent = active ? 'Đang nghe... (bấm để dừng)' : defaultLabel;
+      if (!btnEl) return;
+      if (active) {
+        btnEl.classList.add('bg-rose-100', 'border-rose-300', 'text-rose-700', 'animate-pulse');
+        btnEl.classList.remove('bg-indigo-50', 'border-indigo-200', 'text-indigo-800', 'text-slate-500');
+      } else {
+        btnEl.classList.remove('bg-rose-100', 'border-rose-300', 'text-rose-700', 'animate-pulse');
+        if (btnEl.id === 'micFeedbackBtn') {
+          btnEl.classList.add('bg-indigo-50', 'border-indigo-200', 'text-indigo-800');
+        } else {
+          btnEl.classList.add('text-slate-500');
+        }
+      }
+    }
+
+    function startVoiceInput(targetInput, statusBtnLabelEl, btnEl) {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast('Trình duyệt này chưa hỗ trợ chuyển lời nói thành văn bản. Kính đề nghị mở bằng Google Chrome hoặc nhập trực tiếp.');
+        return;
+      }
+
+      if (activeRecognition) {
+        const sameTarget = activeVoiceBtn === btnEl;
+        try { activeRecognition.stop(); } catch (e) {}
+        activeRecognition = null;
+        setMicBtnActive(activeVoiceBtn, statusBtnLabelEl, false, 'Nói góp ý');
+        activeVoiceBtn = null;
+        if (sameTarget) return;
+      }
+
+      stopSpeech();
+      playChime();
+
+      const baseValue = targetInput.value.trim();
+      let finalTranscript = '';
+
+      const rec = new SpeechRec();
+      rec.lang = 'vi-VN';
+      rec.interimResults = true;
+      rec.continuous = targetInput.tagName === 'TEXTAREA';
+      rec.maxAlternatives = 1;
+
+      activeRecognition = rec;
+      activeVoiceBtn = btnEl || null;
+      setMicBtnActive(btnEl, statusBtnLabelEl, true, 'Nói góp ý');
+      showToast('Đang lắng nghe giọng nói tiếng Việt — xin mời nói.');
+
+      rec.onresult = (event) => {
+        let interim = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const piece = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            finalTranscript += (finalTranscript ? ' ' : '') + piece.trim();
+          } else {
+            interim += piece;
+          }
+        }
+        const combined = [baseValue, finalTranscript, interim.trim()].filter(Boolean).join(' ');
+        targetInput.value = combined;
+        targetInput.dispatchEvent(new Event('input'));
+      };
+
+      rec.onerror = (event) => {
+        const err = event && event.error;
+        if (err === 'not-allowed' || err === 'service-not-allowed') {
+          showToast('Trình duyệt chưa cấp quyền micro hoặc đang chặn micro trong khung xem trước.');
+        } else if (err === 'audio-capture') {
+          showToast('Không tìm thấy micro trên thiết bị này.');
+        } else if (err === 'no-speech') {
+          showToast('Chưa nghe thấy giọng nói. Vui lòng nói gần micro hơn.');
+        } else if (err === 'network') {
+          showToast('Lỗi kết nối mạng khi nhận diện giọng nói.');
+        } else if (err !== 'aborted') {
+          showToast('Không nhận diện được lời nói, vui lòng thử lại hoặc nhập trực tiếp.');
+        }
+      };
+
+      rec.onend = () => {
+        setMicBtnActive(btnEl, statusBtnLabelEl, false, 'Nói góp ý');
+        activeRecognition = null;
+        activeVoiceBtn = null;
+      };
+
+      try {
+        rec.start();
+      } catch (e) {
+        setMicBtnActive(btnEl, statusBtnLabelEl, false, 'Nói góp ý');
+        activeRecognition = null;
+        activeVoiceBtn = null;
+        showToast('Không thể bật micro. Kính đề nghị thử lại hoặc nhập trực tiếp.');
+      }
+    }
+
+    // Build CSV row
+    function csvEscape(val) {
+      const s = String(val || '');
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+
+    function getCsvHeaders() {
+      return [
+        'Địa chỉ đại diện hộ',
+        ...ARTICLES.map(a => a.title.replace('.', ':')),
+        'Thời gian đóng góp'
+      ];
+    }
+
+    function recordToRowArray(rec) {
+      return [
+        rec.address || '',
+        ...ARTICLES.map(a => (rec.answers && rec.answers[a.id]) ? rec.answers[a.id] : ''),
+        rec.timestamp || ''
+      ];
+    }
+
+    function downloadCsv(records, filename) {
+      const lines = [getCsvHeaders().map(csvEscape).join(',')];
+      records.forEach(r => lines.push(recordToRowArray(r).map(csvEscape).join(',')));
+      const bom = '\uFEFF';
+      const blob = new Blob([bom + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function copyTextFallback(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast('Đã sao chép vào bộ nhớ tạm!'),
+          () => legacyCopy(text)
+        );
+      } else {
+        legacyCopy(text);
+      }
+    }
+
+    function legacyCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Đã sao chép vào bộ nhớ tạm!');
+      } catch (e) {
+        showToast('Không thể sao chép tự động, vui lòng tải CSV.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Sync to Google Apps Script (if configured)
+    async function syncToSheet(record) {
+      const url = loadScriptUrl();
+      const box = document.getElementById('syncStatusBox');
+      const icon = document.getElementById('syncStatusIcon');
+      const title = document.getElementById('syncStatusTitle');
+      const desc = document.getElementById('syncStatusDesc');
+      const retry = document.getElementById('retrySyncBtn');
+      retry.classList.add('hidden');
+
+      if (!url) {
+        box.className = 'rounded-xl p-4 border flex items-start gap-3 bg-amber-50 border-amber-200 text-amber-950 text-sm';
+        icon.setAttribute('data-lucide', 'info');
+        icon.className = 'w-5 h-5 text-amber-700 shrink-0 mt-0.5';
+        box.className = 'rounded-xl p-4 border flex items-start gap-3 bg-sky-50 border-sky-200 text-sky-950 text-sm';
+        icon.setAttribute('data-lucide', 'check-circle-2');
+        icon.className = 'w-5 h-5 text-sky-700 shrink-0 mt-0.5';
+        title.textContent = 'Đã ghi nhận ý kiến của hộ gia đình';
+        desc.textContent = 'Ý kiến đóng góp đã được lưu lại để Ban Điều hành Khu phố 5 tổng hợp và xem xét hoàn thiện Dự thảo Quy ước cộng đồng năm 2027.';
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      box.className = 'rounded-xl p-4 border flex items-start gap-3 bg-indigo-50 border-indigo-200 text-indigo-950 text-sm';
+      icon.setAttribute('data-lucide', 'loader-2');
+      icon.className = 'w-5 h-5 text-indigo-700 shrink-0 mt-0.5 animate-spin';
+      title.textContent = 'Đang ghi nhận ý kiến...';
+      desc.textContent = 'Kính đề nghị chờ trong giây lát.';
+      if (window.lucide) lucide.createIcons();
+
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(record)
+        });
+        box.className = 'rounded-xl p-4 border flex items-start gap-3 bg-sky-50 border-sky-200 text-sky-950 text-sm';
+        icon.setAttribute('data-lucide', 'check-circle-2');
+        icon.className = 'w-5 h-5 text-sky-700 shrink-0 mt-0.5';
+        title.textContent = 'Đã gửi góp ý thành công';
+        desc.textContent = 'Ý kiến của đại diện hộ gia đình đã được chuyển tới Ban Điều hành Khu phố 5 và tự động ghi nhận thời gian đóng góp.';
+      } catch (e) {
+        box.className = 'rounded-xl p-4 border flex items-start gap-3 bg-rose-50 border-rose-200 text-rose-950 text-sm';
+        icon.setAttribute('data-lucide', 'alert-circle');
+        icon.className = 'w-5 h-5 text-rose-700 shrink-0 mt-0.5';
+        title.textContent = 'Chưa thể chuyển trực tuyến ngay lúc này';
+        desc.textContent = 'Ý kiến đã được lưu tạm trên thiết bị. Kính đề nghị bấm Gửi lại khi kết nối mạng ổn định.';
+        retry.classList.remove('hidden');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Complete & Show Thank You
+    function finishSurvey() {
+      stopSpeech();
+      const timestamp = formatVnTimestamp(new Date());
+      const record = {
+        address: state.address.trim(),
+        answers: { ...state.answers },
+        timestamp
+      };
+      state.lastSubmission = record;
+
+      const records = loadRecords();
+      records.push(record);
+      saveRecords(records);
+
+      document.getElementById('doneAddressText').textContent = record.address;
+      document.getElementById('doneTimestampText').textContent = record.timestamp;
+
+      let agreeCount = 0;
+      let feedbackCount = 0;
+      let skipCount = 0;
+
+      const summaryHtml = ARTICLES.map(a => {
+        const val = (record.answers[a.id] || '').trim();
+        let badge = '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-500">Chưa chọn</span>';
+        let detail = '';
+        if (val === 'Thống nhất') {
+          agreeCount++;
+          badge = '<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800">Thống nhất</span>';
+        } else if (val) {
+          feedbackCount++;
+          badge = '<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Có góp ý</span>';
+          detail = `<div class="mt-1.5 text-xs text-slate-700 bg-amber-50/60 border border-amber-100 rounded-lg px-3 py-2">${escapeHtml(val)}</div>`;
+        } else {
+          skipCount++;
+        }
+        return `<div class="px-4 py-3 text-sm">
+          <div class="flex items-start justify-between gap-2">
+            <span class="font-semibold text-slate-800">${escapeHtml(a.title)}</span>
+            <span class="shrink-0">${badge}</span>
+          </div>
+          ${detail}
+        </div>`;
+      }).join('');
+
+      document.getElementById('statAgree').textContent = String(agreeCount);
+      document.getElementById('statFeedback').textContent = String(feedbackCount);
+      document.getElementById('statSkipped').textContent = String(skipCount);
+      document.getElementById('summaryList').innerHTML = summaryHtml;
+
+      showScreen('done');
+      syncToSheet(record);
+
+      if (state.autoRead) {
+        setTimeout(() => {
+          speakText(
+            `Trân trọng cảm ơn đại diện hộ gia đình tại địa chỉ ${record.address} đã hoàn thành việc đóng góp ý kiến đối với Dự thảo Quy ước cộng đồng Khu phố 5 năm 2027. Kính chúc Quý gia đình sức khỏe, hạnh phúc và bình an.`,
+            { statusLabel: 'Đang đọc lời cảm ơn...' }
+          );
+        }, 250);
+      }
+    }
+
+    // Admin Modal Renderer
+    function renderAdminList() {
+      const records = loadRecords();
+      document.getElementById('adminTotalCount').textContent = String(records.length);
+      document.getElementById('scriptUrlInput').value = loadScriptUrl();
+      document.getElementById('scriptUrlStatus').textContent = loadScriptUrl()
+        ? 'Đã cấu hình đường dẫn đồng bộ Google Apps Script.'
+        : 'Chưa cấu hình URL đồng bộ tự động (dữ liệu đang lưu tạm trên thiết bị).';
+
+
+      const listEl = document.getElementById('adminList');
+      if (records.length === 0) {
+        listEl.innerHTML = '<div class="p-4 text-center text-xs text-slate-500">Chưa có lượt góp ý nào được lưu trên thiết bị này.</div>';
+        return;
+      }
+
+      listEl.innerHTML = records.slice().reverse().map(r => {
+        const vals = ARTICLES.map(a => (r.answers && r.answers[a.id]) || '');
+        const ag = vals.filter(v => v === 'Thống nhất').length;
+        const fb = vals.filter(v => v && v !== 'Thống nhất').length;
+        return `<div class="p-3.5 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="font-bold text-slate-900 truncate">${escapeHtml(r.address)}</div>
+            <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(r.timestamp)} • ${ag} thống nhất, ${fb} góp ý</div>
+          </div>
+          <span class="px-2 py-1 rounded-lg bg-sky-50 text-sky-800 text-[11px] font-bold shrink-0">Đã lưu</span>
+        </div>`;
+      }).join('');
+    }
+
+    // Event Listeners
+    document.getElementById('autoReadToggle').addEventListener('click', () => {
+      state.autoRead = !state.autoRead;
+      document.getElementById('autoReadLabel').textContent = `Tự đọc: ${state.autoRead ? 'Bật' : 'Tắt'}`;
+      document.getElementById('autoReadIcon').setAttribute('data-lucide', state.autoRead ? 'volume-2' : 'volume-x');
+      if (!state.autoRead) stopSpeech();
+      if (window.lucide) lucide.createIcons();
+    });
+
+    document.getElementById('readIntroBtn').addEventListener('click', () => {
+      speakText(
+        'Kính chào Quý cư dân và đại diện các hộ gia đình Khu phố 5, phường Tân Sơn Nhì, Thành phố Hồ Chí Minh. Trên cơ sở Hiến pháp, Luật Thực hiện dân chủ ở cơ sở và Nghị định số 61 năm 2023 của Chính phủ, nhằm phát huy quyền làm chủ của Nhân dân, xây dựng cộng đồng dân cư văn minh, hiện đại, nghĩa tình, xanh, sạch, đẹp và an toàn, Ban Điều hành Khu phố 5 trân trọng đề nghị đại diện các hộ gia đình đóng góp ý kiến đối với Dự thảo Quy ước cộng đồng năm 2027 gồm 04 chương, 15 điều. Kính mời Quý vị bấm nút Bắt đầu góp ý.',
+        { rate: 1.2, statusLabel: 'Đang đọc lời giới thiệu...' }
+      );
+    });
+
+    document.getElementById('startBtn').addEventListener('click', () => {
+      stopSpeech();
+      showScreen('address');
+      setTimeout(() => document.getElementById('addressInput').focus(), 200);
+      if (state.autoRead) {
+        speakText('Kính đề nghị đại diện hộ gia đình nhập địa chỉ nơi cư trú, sau đó bấm nút Tiếp tục nghe từng mục.', { rate: 1.2, statusLabel: 'Đang hướng dẫn...' });
+      }
+    });
+
+    document.getElementById('backToWelcomeBtn').addEventListener('click', () => {
+      stopSpeech();
+      showScreen('welcome');
+    });
+
+    function getSelectedStreet() {
+      const checked = document.querySelector('input[name="streetChoice"]:checked');
+      return checked ? checked.value : '';
+    }
+
+    function updateStreetCardsAndPreview() {
+      const street = getSelectedStreet();
+      const houseNo = document.getElementById('addressInput').value.trim();
+
+      document.querySelectorAll('.street-option').forEach(label => {
+        const input = label.querySelector('input[name="streetChoice"]');
+        if (input && input.checked) {
+          label.classList.add('border-indigo-600', 'bg-indigo-50');
+          label.classList.remove('border-slate-200', 'bg-white');
+        } else {
+          label.classList.remove('border-indigo-600', 'bg-indigo-50');
+          label.classList.add('border-slate-200', 'bg-white');
+        }
+      });
+
+      const previewBox = document.getElementById('addressPreviewBox');
+      const previewText = document.getElementById('addressPreviewText');
+      if (houseNo && street) {
+        previewText.textContent = `${houseNo}, ${street}, Khu phố 5`;
+        previewBox.classList.remove('hidden');
+      } else {
+        previewBox.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('addressInput').addEventListener('input', () => {
+      document.getElementById('addressError').classList.add('hidden');
+      document.getElementById('inviteWarningBox').classList.add('hidden');
+      updateStreetCardsAndPreview();
+    });
+
+    document.querySelectorAll('input[name="streetChoice"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        document.getElementById('addressError').classList.add('hidden');
+        document.getElementById('inviteWarningBox').classList.add('hidden');
+        updateStreetCardsAndPreview();
+      });
+    });
+
+    document.getElementById('micAddressBtn').addEventListener('click', () => {
+      startVoiceInput(document.getElementById('addressInput'), null, document.getElementById('micAddressBtn'));
+    });
+
+    document.getElementById('goToArticlesBtn').addEventListener('click', () => {
+      const houseNo = document.getElementById('addressInput').value.trim();
+      const street = getSelectedStreet();
+      const errBox = document.getElementById('addressError');
+      const errText = document.getElementById('addressErrorText');
+
+      if (!houseNo && !street) {
+        errText.textContent = 'Kính đề nghị nhập số nhà/đường và tích chọn cụm dân cư trước khi tiếp tục.';
+        errBox.classList.remove('hidden');
+        document.getElementById('addressInput').focus();
+        if (state.autoRead) {
+          speakText('Kính đề nghị nhập số nhà/đường và tích chọn cụm dân cư trước khi tiếp tục.', { rate: 1.2, statusLabel: 'Nhắc nhập địa chỉ...' });
+        }
+        return;
+      }
+      if (!houseNo) {
+        errText.textContent = 'Kính đề nghị nhập số nhà, tuyến đường hoặc hẻm của đại diện hộ gia đình.';
+        errBox.classList.remove('hidden');
+        document.getElementById('addressInput').focus();
+        if (state.autoRead) {
+          speakText('Kính đề nghị nhập số nhà, tuyến đường hoặc hẻm của đại diện hộ gia đình.', { rate: 1.2, statusLabel: 'Nhắc nhập số nhà...' });
+        }
+        return;
+      }
+      if (!street) {
+        errText.textContent = 'Kính đề nghị tích chọn một cụm dân cư (từ Cụm 1 đến Cụm 7).';
+        errBox.classList.remove('hidden');
+        if (state.autoRead) {
+          speakText('Kính đề nghị tích chọn cụm dân cư.', { rate: 1.2, statusLabel: 'Nhắc chọn tên đường...' });
+        }
+        return;
+      }
+      const fullAddress = `${houseNo}, ${street}, Khu phố 5`;
+      const warnBox = document.getElementById('inviteWarningBox');
+      const warnTitle = document.getElementById('inviteWarningTitle');
+      const warnDesc = document.getElementById('inviteWarningDesc');
+      errBox.classList.add('hidden');
+
+      // Kiểm tra đã góp ý trước đó (mỗi địa chỉ chỉ 1 lần)
+      if (isAddressSubmitted(fullAddress)) {
+        warnTitle.textContent = 'Đại diện hộ gia đình đã góp ý';
+        warnDesc.textContent = `Cảnh báo: Đại diện hộ tại địa chỉ "${fullAddress}" đã hoàn thành việc góp ý trước đó (mỗi địa chỉ chỉ được góp ý 01 lần). ${CONFERENCE_INVITE_TEXT}`;
+        warnBox.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+        if (state.autoRead) {
+          speakText(`Cảnh báo: Đại diện hộ gia đình tại địa chỉ ${houseNo} ${street} đã góp ý. ${CONFERENCE_INVITE_TEXT}`, { rate: 1.2, statusLabel: 'Cảnh báo góp ý trùng...' });
+        }
+        return;
+      }
+
+      warnBox.classList.add('hidden');
+      state.address = fullAddress;
+      state.currentIndex = 0;
+      showScreen('article');
+      renderArticle();
+    });
+
+    document.getElementById('playPauseBtn').addEventListener('click', () => {
+      const art = ARTICLES[state.currentIndex];
+      if (activeAudio) {
+        if (!activeAudio.paused) {
+          activeAudio.pause();
+          isPaused = true;
+          updateAudioUI('Đang tạm dừng', true, true);
+        } else {
+          activeAudio.play().catch(() => {});
+          isPaused = false;
+          updateAudioUI(`Đang đọc Điều ${art.id}...`, true, false);
+        }
+        return;
+      }
+      if (speechSupported && window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+        window.speechSynthesis.pause();
+        isPaused = true;
+        updateAudioUI('Đang tạm dừng', true, true);
+      } else if (speechSupported && window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+        isPaused = false;
+        updateAudioUI(`Đang đọc Điều ${art.id}...`, true, false);
+      } else {
+        speakArticle(art);
+      }
+    });
+
+    document.getElementById('replayBtn').addEventListener('click', () => {
+      speakArticle(ARTICLES[state.currentIndex]);
+    });
+
+    function updateSpeedButtonsUI() {
+      document.querySelectorAll('.speed-opt').forEach(btn => {
+        const spd = Number(btn.getAttribute('data-speed'));
+        if (spd === state.speechRate) {
+          btn.className = 'speed-opt px-2.5 py-1.5 rounded-md text-xs font-bold transition cursor-pointer bg-white text-indigo-900';
+        } else {
+          btn.className = 'speed-opt px-2.5 py-1.5 rounded-md text-xs font-bold transition cursor-pointer text-white hover:bg-white/15';
+        }
+      });
+    }
+
+    document.querySelectorAll('.speed-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.speechRate = Number(btn.getAttribute('data-speed'));
+        updateSpeedButtonsUI();
+        if (activeAudio) {
+          activeAudio.playbackRate = state.speechRate;
+        } else if (isSpeaking || (speechSupported && window.speechSynthesis && window.speechSynthesis.speaking)) {
+          speakArticle(ARTICLES[state.currentIndex]);
+        }
+      });
+    });
+
+    document.getElementById('agreeBtn').addEventListener('click', () => {
+      const art = ARTICLES[state.currentIndex];
+      const current = state.answers[art.id];
+      if (current === 'Thống nhất') {
+        delete state.answers[art.id];
+        updateAgreeUI(false);
+      } else {
+        state.answers[art.id] = 'Thống nhất';
+        document.getElementById('feedbackInput').value = '';
+        updateAgreeUI(true);
+        showToast(`Đã chọn Thống nhất Điều ${art.id}`);
+      }
+      renderStepDotOnly();
+    });
+
+    function renderStepDotOnly() {
+      const dotsEl = document.getElementById('stepDots');
+      dotsEl.querySelectorAll('[data-jump]').forEach(btn => {
+        const idx = Number(btn.getAttribute('data-jump'));
+        const a = ARTICLES[idx];
+        const val = state.answers[a.id] || '';
+        const isCurrent = idx === state.currentIndex;
+        let cls = 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200';
+        if (val === 'Thống nhất') cls = 'bg-sky-100 text-sky-800 border-sky-300';
+        else if (val.trim()) cls = 'bg-amber-100 text-amber-800 border-amber-300';
+        if (isCurrent) cls = 'bg-indigo-700 text-white border-indigo-700 ring-2 ring-indigo-200';
+        btn.className = `w-7 h-7 rounded-lg border text-xs font-bold transition cursor-pointer ${cls}`;
+      });
+    }
+
+    // Requested feature: When clicking/focusing the feedback textbox, speak aloud "Xin mời góp ý"
+    const feedbackEl = document.getElementById('feedbackInput');
+    feedbackEl.addEventListener('click', () => {
+      if (!activeRecognition) speakInviteFeedback();
+    });
+    feedbackEl.addEventListener('focus', () => {
+      if (!activeRecognition) speakInviteFeedback();
+    });
+
+    feedbackEl.addEventListener('input', () => {
+      const art = ARTICLES[state.currentIndex];
+      const txt = feedbackEl.value.trim();
+      if (txt) {
+        state.answers[art.id] = txt;
+        updateAgreeUI(false);
+      } else if (state.answers[art.id] !== 'Thống nhất') {
+        delete state.answers[art.id];
+      }
+      renderStepDotOnly();
+    });
+
+    document.getElementById('micFeedbackBtn').addEventListener('click', () => {
+      startVoiceInput(feedbackEl, document.getElementById('micFeedbackLabel'), document.getElementById('micFeedbackBtn'));
+    });
+
+    document.getElementById('prevArticleBtn').addEventListener('click', () => {
+      stopSpeech();
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderArticle();
+      } else {
+        showScreen('address');
+      }
+    });
+
+    document.getElementById('nextArticleBtn').addEventListener('click', () => {
+      stopSpeech();
+      if (state.currentIndex < ARTICLES.length - 1) {
+        state.currentIndex++;
+        renderArticle();
+      } else {
+        finishSurvey();
+      }
+    });
+
+    document.getElementById('readThanksBtn').addEventListener('click', () => {
+      if (!state.lastSubmission) return;
+      speakText(
+        `Trân trọng cảm ơn đại diện hộ gia đình tại địa chỉ ${state.lastSubmission.address} đã đóng góp ý kiến đối với Dự thảo Quy ước cộng đồng Khu phố 5 năm 2027. Kính chúc Quý gia đình sức khỏe, hạnh phúc và bình an.`,
+        { statusLabel: 'Đang đọc lời cảm ơn...' }
+      );
+    });
+
+    document.getElementById('copyRowBtn').addEventListener('click', () => {
+      if (!state.lastSubmission) return;
+      const tsv = recordToRowArray(state.lastSubmission).map(v => String(v).replace(/\t|\r?\n/g, ' ')).join('\t');
+      copyTextFallback(tsv);
+    });
+
+    document.getElementById('downloadOneCsvBtn').addEventListener('click', () => {
+      if (!state.lastSubmission) return;
+      downloadCsv([state.lastSubmission], 'dong_gop_quy_uoc_kp05_2027.csv');
+      showToast('Đã tải file CSV!');
+    });
+
+    document.getElementById('retrySyncBtn').addEventListener('click', () => {
+      if (state.lastSubmission) syncToSheet(state.lastSubmission);
+    });
+
+    document.getElementById('newSubmissionBtn').addEventListener('click', () => {
+      stopSpeech();
+      state.address = '';
+      state.answers = {};
+      state.currentIndex = 0;
+      state.lastSubmission = null;
+      document.getElementById('addressInput').value = '';
+      document.getElementById('inviteWarningBox').classList.add('hidden');
+      document.querySelectorAll('input[name="streetChoice"]').forEach(r => { r.checked = false; });
+      updateStreetCardsAndPreview();
+      showScreen('welcome');
+    });
+
+    // Admin Modal Events
+    document.getElementById('openAdminBtn').addEventListener('click', () => {
+      renderAdminList();
+      document.getElementById('adminModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    });
+
+    document.getElementById('closeAdminBtn').addEventListener('click', () => {
+      document.getElementById('adminModal').classList.add('hidden');
+    });
+
+    document.getElementById('adminModal').addEventListener('click', (e) => {
+      if (e.target.id === 'adminModal') {
+        document.getElementById('adminModal').classList.add('hidden');
+      }
+    });
+
+    document.getElementById('saveScriptUrlBtn').addEventListener('click', () => {
+      const val = document.getElementById('scriptUrlInput').value.trim();
+      if (val && !/^https:\/\/script\.google\.com\//i.test(val)) {
+        showToast('URL nên bắt đầu bằng https://script.google.com/...');
+        return;
+      }
+      saveScriptUrl(val);
+      renderAdminList();
+      showToast(val ? 'Đã lưu kết nối Google Sheet!' : 'Đã xóa URL kết nối.');
+    });
+
+    document.getElementById('copyScriptBtn').addEventListener('click', () => {
+      const code = document.getElementById('appsScriptCode').textContent;
+      copyTextFallback(code);
+    });
+
+    document.getElementById('exportAllCsvBtn').addEventListener('click', () => {
+      const records = loadRecords();
+      if (records.length === 0) {
+        showToast('Chưa có dữ liệu để xuất CSV.');
+        return;
+      }
+      downloadCsv(records, 'tong_hop_dong_gop_quy_uoc_kp05_2027.csv');
+      showToast(`Đã xuất ${records.length} lượt góp ý!`);
+    });
+
+    document.getElementById('clearAllBtn').addEventListener('click', () => {
+      document.getElementById('confirmClearModal').classList.remove('hidden');
+    });
+
+    document.getElementById('cancelClearBtn').addEventListener('click', () => {
+      document.getElementById('confirmClearModal').classList.add('hidden');
+    });
+
+    document.getElementById('confirmClearBtn').addEventListener('click', () => {
+      saveRecords([]);
+      renderAdminList();
+      document.getElementById('confirmClearModal').classList.add('hidden');
+      showToast('Đã xóa bộ nhớ tạm trên thiết bị.');
+    });
+
+    // Discreet organizer access (5 quick taps on footer or ?admin=1)
+    let footerTapCount = 0;
+    let footerTapTimer = null;
+    const appFooterEl = document.getElementById('appFooter');
+    if (appFooterEl) {
+      appFooterEl.addEventListener('click', () => {
+        footerTapCount++;
+        if (footerTapTimer) clearTimeout(footerTapTimer);
+        footerTapTimer = setTimeout(() => { footerTapCount = 0; }, 1800);
+        if (footerTapCount >= 5) {
+          footerTapCount = 0;
+          renderAdminList();
+          document.getElementById('adminModal').classList.remove('hidden');
+          if (window.lucide) lucide.createIcons();
+        }
+      });
+    }
+    try {
+      if (new URLSearchParams(window.location.search).get('admin') === '1') {
+        renderAdminList();
+        document.getElementById('adminModal').classList.remove('hidden');
+      }
+    } catch (e) {}
+
+    // Init
+    updateSavedBadge();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
